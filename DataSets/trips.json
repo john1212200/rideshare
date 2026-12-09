@@ -1,0 +1,85 @@
+{
+	"name": "trips",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeStorage1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "trips.csv",
+				"folderPath": "Rideshare",
+				"fileSystem": "depitest1111systemfile"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "trip_id",
+				"type": "String"
+			},
+			{
+				"name": "rider_id",
+				"type": "String"
+			},
+			{
+				"name": "driver_id",
+				"type": "String"
+			},
+			{
+				"name": "pickup_location_id",
+				"type": "String"
+			},
+			{
+				"name": "dropoff_location_id",
+				"type": "String"
+			},
+			{
+				"name": "requested_at",
+				"type": "String"
+			},
+			{
+				"name": "started_at",
+				"type": "String"
+			},
+			{
+				"name": "completed_at",
+				"type": "String"
+			},
+			{
+				"name": "status",
+				"type": "String"
+			},
+			{
+				"name": "distance_km",
+				"type": "String"
+			},
+			{
+				"name": "duration_mins",
+				"type": "String"
+			},
+			{
+				"name": "base_fare",
+				"type": "String"
+			},
+			{
+				"name": "surge_multiplier",
+				"type": "String"
+			},
+			{
+				"name": "total_fare",
+				"type": "String"
+			},
+			{
+				"name": "payment_method",
+				"type": "String"
+			}
+		]
+	}
+}

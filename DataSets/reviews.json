@@ -1,0 +1,53 @@
+{
+	"name": "reviews",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeStorage1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "reviews.csv",
+				"folderPath": "Rideshare",
+				"fileSystem": "depitest1111systemfile"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "review_id",
+				"type": "String"
+			},
+			{
+				"name": "trip_id",
+				"type": "String"
+			},
+			{
+				"name": "reviewer_id",
+				"type": "String"
+			},
+			{
+				"name": "reviewee_id",
+				"type": "String"
+			},
+			{
+				"name": "rating",
+				"type": "String"
+			},
+			{
+				"name": "comment",
+				"type": "String"
+			},
+			{
+				"name": "reviewed_at",
+				"type": "String"
+			}
+		]
+	}
+}

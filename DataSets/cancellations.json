@@ -1,0 +1,45 @@
+{
+	"name": "cancellations",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeStorage1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "cancellations.csv",
+				"folderPath": "Rideshare",
+				"fileSystem": "depitest1111systemfile"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "cancel_id",
+				"type": "String"
+			},
+			{
+				"name": "trip_id",
+				"type": "String"
+			},
+			{
+				"name": "cancelled_by",
+				"type": "String"
+			},
+			{
+				"name": "reason",
+				"type": "String"
+			},
+			{
+				"name": "cancelled_at",
+				"type": "String"
+			}
+		]
+	}
+}

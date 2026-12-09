@@ -1,0 +1,61 @@
+{
+	"name": "drivers",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeStorage1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "drivers.csv",
+				"folderPath": "Rideshare",
+				"fileSystem": "depitest1111systemfile"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "driver_id",
+				"type": "String"
+			},
+			{
+				"name": "user_id",
+				"type": "String"
+			},
+			{
+				"name": "vehicle_make",
+				"type": "String"
+			},
+			{
+				"name": "vehicle_model",
+				"type": "String"
+			},
+			{
+				"name": "vehicle_year",
+				"type": "String"
+			},
+			{
+				"name": "license_plate",
+				"type": "String"
+			},
+			{
+				"name": "rating",
+				"type": "String"
+			},
+			{
+				"name": "join_date",
+				"type": "String"
+			},
+			{
+				"name": "is_active",
+				"type": "String"
+			}
+		]
+	}
+}
