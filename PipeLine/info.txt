@@ -1,0 +1,6 @@
+selected resource name:		PL_Gold_to_DW
+selected resource type:		pipeline
+factory name:			DEPI11
+factory location:		francecentral
+subscription id:		94cd5335-067a-4292-b093-32e0f5513c95
+time of download (UTC):		Wed, 09 Dec 2026 23:16:42 GMT

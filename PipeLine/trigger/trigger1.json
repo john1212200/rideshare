@@ -1,0 +1,31 @@
+{
+    "name": "trigger1",
+    "properties": {
+        "annotations": [],
+        "runtimeState": "Started",
+        "pipelines": [
+            {
+                "pipelineReference": {
+                    "referenceName": "PL_Rideshare_EndToEnd",
+                    "type": "PipelineReference"
+                }
+            },
+            {
+                "pipelineReference": {
+                    "referenceName": "PL_Gold_to_DW",
+                    "type": "PipelineReference"
+                }
+            }
+        ],
+        "type": "BlobEventsTrigger",
+        "typeProperties": {
+            "blobPathBeginsWith": "/ubertrips/blobs/gold",
+            "blobPathEndsWith": "/fact_trips",
+            "ignoreEmptyBlobs": true,
+            "scope": "/subscriptions/94cd5335-067a-4292-b093-32e0f5513c95/resourceGroups/Depi1112/providers/Microsoft.Storage/storageAccounts/ubertrip485",
+            "events": [
+                "Microsoft.Storage.BlobCreated"
+            ]
+        }
+    }
+}

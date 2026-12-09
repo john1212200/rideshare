@@ -1,0 +1,25 @@
+{
+    "name": "DS_Synapse_DW",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "ls_synapse_dw",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "table_name": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "AzureSqlDWTable",
+        "schema": [],
+        "typeProperties": {
+            "schema": "dw",
+            "table": {
+                "value": "@dataset().table_name",
+                "type": "Expression"
+            }
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

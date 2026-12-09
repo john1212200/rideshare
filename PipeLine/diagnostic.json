@@ -1,0 +1,23 @@
+{
+    "now": "2026-12-09T23:16:42.071Z",
+    "perfNow": 8994935.900000036,
+    "diagnosticCorrelation": "23cc32bd-051e-443b-a6e1-246a6ebd5a79",
+    "source": "DownloadSupportFiles",
+    "environment": {
+        "productName": "adf",
+        "buildVersion": "1.0.110526.11",
+        "environmentType": 3,
+        "resourceName": "DEPI11",
+        "resourceRegion": "francecentral",
+        "resourceGroup": "Depi1112",
+        "subscriptionId": "94cd5335-067a-4292-b093-32e0f5513c95",
+        "sessionId": "jM2SgVkjCZHX0Qh8g6TwT+",
+        "operationId": "",
+        "gitType": "live",
+        "loggingKey": "31fd3a46-ed10-40a1-8bd0-39016142ac95"
+    },
+    "additionalInfo": {
+        "selectedResource": "PL_Gold_to_DW",
+        "selectedResourceType": "pipeline"
+    }
+}

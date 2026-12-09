@@ -1,0 +1,93 @@
+{
+    "name": "PL_Gold_to_DW",
+    "properties": {
+        "activities": [
+            {
+                "name": "ForEach_Gold_to_DW",
+                "type": "ForEach",
+                "dependsOn": [],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@pipeline().parameters.dw_tables",
+                        "type": "Expression"
+                    },
+                    "isSequential": true,
+                    "activities": [
+                        {
+                            "name": "Copy data2",
+                            "type": "Copy",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.02:00:00",
+                                "retry": 1,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "ParquetSource",
+                                    "storeSettings": {
+                                        "type": "AzureBlobFSReadSettings",
+                                        "recursive": true,
+                                        "wildcardFileName": "*.parquet",
+                                        "enablePartitionDiscovery": false
+                                    },
+                                    "formatSettings": {
+                                        "type": "ParquetReadSettings"
+                                    }
+                                },
+                                "sink": {
+                                    "type": "SqlDWSink",
+                                    "preCopyScript": {
+                                        "value": "TRUNCATE TABLE dw.@{item()};",
+                                        "type": "Expression"
+                                    },
+                                    "allowCopyCommand": true,
+                                    "disableMetricsCollection": false
+                                },
+                                "enableStaging": false
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "DS_ADLS_Gold",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "table_name": "@item()"
+                                    }
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "DS_Synapse_DW",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "table_name": "@item()"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "parameters": {
+            "dw_tables": {
+                "type": "array",
+                "defaultValue": [
+                    "dim_date",
+                    "dim_time",
+                    "dim_rider",
+                    "dim_driver",
+                    "dim_location",
+                    "dim_payment",
+                    "dim_trip_outcome",
+                    "fact_trips"
+                ]
+            }
+        },
+        "annotations": []
+    }
+}
