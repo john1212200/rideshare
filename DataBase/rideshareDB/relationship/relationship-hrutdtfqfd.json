@@ -1,0 +1,23 @@
+{
+	"name": "relationship-hrutdtfqfd",
+	"properties": {
+		"Name": "relationship-hrutdtfqfd",
+		"EntityType": "RELATIONSHIP",
+		"Namespace": {
+			"DatabaseName": "rideshareDB"
+		},
+		"Origin": {
+			"Type": "SPARK"
+		},
+		"FromTableName": "riders",
+		"ToTableName": "trips",
+		"ColumnRelationshipInformations": [
+			{
+				"FromColumnName": "rider_id",
+				"ToColumnName": "rider_id"
+			}
+		],
+		"RelationshipType": 0
+	},
+	"type": "RELATIONSHIP"
+}

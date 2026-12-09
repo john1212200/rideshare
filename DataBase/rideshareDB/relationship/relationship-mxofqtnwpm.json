@@ -1,0 +1,23 @@
+{
+	"name": "relationship-mxofqtnwpm",
+	"properties": {
+		"Name": "relationship-mxofqtnwpm",
+		"EntityType": "RELATIONSHIP",
+		"Namespace": {
+			"DatabaseName": "rideshareDB"
+		},
+		"Origin": {
+			"Type": "SPARK"
+		},
+		"FromTableName": "trips",
+		"ToTableName": "cancellations",
+		"ColumnRelationshipInformations": [
+			{
+				"FromColumnName": "trip_id",
+				"ToColumnName": "trip_id"
+			}
+		],
+		"RelationshipType": 0
+	},
+	"type": "RELATIONSHIP"
+}

@@ -1,0 +1,23 @@
+{
+	"name": "relationship-ddtotlsatc",
+	"properties": {
+		"Name": "relationship-ddtotlsatc",
+		"EntityType": "RELATIONSHIP",
+		"Namespace": {
+			"DatabaseName": "rideshareDB"
+		},
+		"Origin": {
+			"Type": "SPARK"
+		},
+		"FromTableName": "drivers",
+		"ToTableName": "trips",
+		"ColumnRelationshipInformations": [
+			{
+				"FromColumnName": "driver_id",
+				"ToColumnName": "driver_id"
+			}
+		],
+		"RelationshipType": 0
+	},
+	"type": "RELATIONSHIP"
+}

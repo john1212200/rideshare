@@ -1,0 +1,23 @@
+{
+	"name": "relationship-dazqxvwyzi",
+	"properties": {
+		"Name": "relationship-dazqxvwyzi",
+		"EntityType": "RELATIONSHIP",
+		"Namespace": {
+			"DatabaseName": "rideshareDB"
+		},
+		"Origin": {
+			"Type": "SPARK"
+		},
+		"FromTableName": "locations",
+		"ToTableName": "trips",
+		"ColumnRelationshipInformations": [
+			{
+				"FromColumnName": "location_id",
+				"ToColumnName": "pickup_location_id"
+			}
+		],
+		"RelationshipType": 0
+	},
+	"type": "RELATIONSHIP"
+}

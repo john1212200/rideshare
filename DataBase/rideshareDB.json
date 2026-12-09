@@ -1,0 +1,22 @@
+{
+	"name": "rideshareDB",
+	"properties": {
+		"Name": "rideshareDB",
+		"EntityType": "DATABASE",
+		"Origin": {
+			"Type": "SPARK"
+		},
+		"Properties": {
+			"IsSyMSCDMDatabase": true
+		},
+		"Source": {
+			"Provider": "ADLS",
+			"Location": "abfss://depitest1111systemfile@depitest1111.dfs.core.windows.net/rideshareDB",
+			"Properties": {
+				"FormatType": "csv",
+				"LinkedServiceName": "depitest1111workspace-WorkspaceDefaultStorage"
+			}
+		}
+	},
+	"type": "DATABASE"
+}
