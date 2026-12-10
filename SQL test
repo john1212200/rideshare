@@ -1,0 +1,122 @@
+SELECT 'dim_date' AS table_name, COUNT(*) AS row_count FROM dw.dim_date
+UNION ALL
+SELECT 'dim_time', COUNT(*) FROM dw.dim_time
+UNION ALL
+SELECT 'dim_rider', COUNT(*) FROM dw.dim_rider
+UNION ALL
+SELECT 'dim_driver', COUNT(*) FROM dw.dim_driver
+UNION ALL
+SELECT 'dim_location', COUNT(*) FROM dw.dim_location
+UNION ALL
+SELECT 'dim_payment', COUNT(*) FROM dw.dim_payment
+UNION ALL
+SELECT 'dim_trip_outcome', COUNT(*) FROM dw.dim_trip_outcome
+UNION ALL
+SELECT 'fact_trips', COUNT(*) FROM dw.fact_trips
+ORDER BY table_name;
+
+
+==اظهار اول عشر صفوف ف fact_trips
+
+SELECT TOP 10 * FROM dw.fact_trips;
+
+
+فحص عدد الصفوف في كل الجداول
+SELECT 
+    t.name AS table_name,
+    SUM(p.rows) AS total_rows
+FROM sys.tables t
+JOIN sys.schemas s ON t.schema_id = s.schema_id
+JOIN sys.partitions p ON t.object_id = p.object_id
+WHERE s.name = 'dw' AND p.index_id IN (0, 1)
+GROUP BY t.name
+ORDER BY t.name;
+
+فحص سلامة العلاقات والمفاتيح المفقودة
+SELECT 
+    COUNT(*) AS total_trips,
+    SUM(CASE WHEN d.date_key IS NULL THEN 1 ELSE 0 END) AS missing_request_date,
+    SUM(CASE WHEN t.time_key IS NULL THEN 1 ELSE 0 END) AS missing_request_time,
+    SUM(CASE WHEN r.rider_key IS NULL THEN 1 ELSE 0 END) AS missing_rider,
+    SUM(CASE WHEN dr.driver_key IS NULL THEN 1 ELSE 0 END) AS missing_driver,
+    SUM(CASE WHEN l_pick.location_key IS NULL THEN 1 ELSE 0 END) AS missing_pickup_loc,
+    SUM(CASE WHEN l_drop.location_key IS NULL THEN 1 ELSE 0 END) AS missing_dropoff_loc,
+    SUM(CASE WHEN p.payment_key IS NULL THEN 1 ELSE 0 END) AS missing_payment,
+    SUM(CASE WHEN o.outcome_key IS NULL THEN 1 ELSE 0 END) AS missing_outcome
+FROM dw.fact_trips f
+LEFT JOIN dw.dim_date d ON f.request_date_key = d.date_key
+LEFT JOIN dw.dim_time t ON f.request_time_key = t.time_key
+LEFT JOIN dw.dim_rider r ON f.rider_key = r.rider_key
+LEFT JOIN dw.dim_driver dr ON f.driver_key = dr.driver_key
+LEFT JOIN dw.dim_location l_pick ON f.pickup_location_key = l_pick.location_key
+LEFT JOIN dw.dim_location l_drop ON f.dropoff_location_key = l_drop.location_key
+LEFT JOIN dw.dim_payment p ON f.payment_key = p.payment_key
+LEFT JOIN dw.dim_trip_outcome o ON f.outcome_key = o.outcome_key;
+
+معاينة شاملة للرحلات بربط كل جداول الأبعاد
+SELECT TOP 15
+    f.trip_id,
+    d.full_date AS request_date,
+    d.day_name,
+    t.time_bucket,
+    t.is_peak_hour,
+    r.name AS rider_name,
+    dr.name AS driver_name,
+    l_pick.city AS pickup_city,
+    l_pick.zone_type AS pickup_zone,
+    l_drop.zone_type AS dropoff_zone,
+    p.payment_method,
+    p.payment_status,
+    o.trip_status,
+    o.cancelled_by,
+    f.distance_km,
+    f.duration_mins,
+    f.base_fare,
+    f.surge_multiplier,
+    f.total_fare
+FROM dw.fact_trips f
+LEFT JOIN dw.dim_date d ON f.request_date_key = d.date_key
+LEFT JOIN dw.dim_time t ON f.request_time_key = t.time_key
+LEFT JOIN dw.dim_rider r ON f.rider_key = r.rider_key
+LEFT JOIN dw.dim_driver dr ON f.driver_key = dr.driver_key
+LEFT JOIN dw.dim_location l_pick ON f.pickup_location_key = l_pick.location_key
+LEFT JOIN dw.dim_location l_drop ON f.dropoff_location_key = l_drop.location_key
+LEFT JOIN dw.dim_payment p ON f.payment_key = p.payment_key
+LEFT JOIN dw.dim_trip_outcome o ON f.outcome_key = o.outcome_key;
+
+تحليل الإيرادات وحالات الرحلات وطرق الدفع
+SELECT 
+    o.trip_status,
+    p.payment_method,
+    p.payment_status,
+    COUNT(f.trip_key) AS trips_count,
+    ROUND(SUM(f.total_fare), 2) AS total_revenue,
+    ROUND(AVG(f.total_fare), 2) AS avg_fare,
+    ROUND(AVG(f.distance_km), 2) AS avg_distance_km
+FROM dw.fact_trips f
+JOIN dw.dim_trip_outcome o ON f.outcome_key = o.outcome_key
+JOIN dw.dim_payment p ON f.payment_key = p.payment_key
+GROUP BY o.trip_status, p.payment_method, p.payment_status
+ORDER BY total_revenue DESC;
+
+
+تحليل أوقات الذروة (Peak vs Off-Peak) والأداء حسب المدينة
+SELECT 
+    l.city,
+    t.time_bucket,
+    t.is_peak_hour,
+    COUNT(f.trip_key) AS total_trips,
+    ROUND(AVG(f.surge_multiplier), 2) AS avg_surge,
+    ROUND(AVG(f.wait_time_mins), 1) AS avg_wait_mins,
+    ROUND(SUM(f.total_fare), 2) AS total_revenue
+FROM dw.fact_trips f
+JOIN dw.dim_location l ON f.pickup_location_key = l.location_key
+JOIN dw.dim_time t ON f.request_time_key = t.time_key
+GROUP BY l.city, t.time_bucket, t.is_peak_hour
+ORDER BY l.city, total_trips DESC;
+
+
+
+
+
+
